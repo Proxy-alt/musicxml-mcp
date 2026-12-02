@@ -1,0 +1,46 @@
+{
+  "name": "musicxml-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that lets LLMs compose fully-notated instrumental music and export valid MusicXML 4.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "musicxml-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "mcp",
+    "musicxml",
+    "music",
+    "notation",
+    "llm"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^5.11.1",
+    "verovio": "^6.3.0",
+    "wawoff2": "^2.0.1",
+    "xmlbuilder2": "^4.0.3",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
+  }
+}
