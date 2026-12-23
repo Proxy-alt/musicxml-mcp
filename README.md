@@ -58,6 +58,22 @@ The typed model covers the notation that MusicXML supports:
 
 ## Setup
 
+Requires Node.js 22 or later. Add it to Claude Code:
+
+```bash
+claude mcp add musicxml -- npx -y musicxml-mcp
+```
+
+Or add it to any MCP client config:
+
+```json
+{ "mcpServers": { "musicxml": { "command": "npx", "args": ["-y", "musicxml-mcp"] } } }
+```
+
+Scores are saved as JSON under `~/.musicxml-mcp/scores` (override with `MUSICXML_MCP_HOME`), so they survive restarts. Exports go to `~/.musicxml-mcp/exports` unless you pass a path.
+
+## Development
+
 ```bash
 npm install
 ```
@@ -66,24 +82,14 @@ npm install
 npm run build
 ```
 
-Add it to Claude Code:
-
-```bash
-claude mcp add musicxml -- node /absolute/path/to/MusXMLMCP/dist/index.js
-```
-
-Or add it to any MCP client config:
-
-```json
-{ "mcpServers": { "musicxml": { "command": "node", "args": ["/absolute/path/to/MusXMLMCP/dist/index.js"] } } }
-```
-
-Scores are saved as JSON under `~/.musicxml-mcp/scores` (override with `MUSICXML_MCP_HOME`), so they survive restarts. Exports go to `~/.musicxml-mcp/exports` unless you pass a path.
-
-## Development
-
 ```bash
 npm test
+```
+
+To run your local build in Claude Code:
+
+```bash
+claude mcp add musicxml -- node /absolute/path/to/musicxml-mcp/dist/index.js
 ```
 
 The tests include XSD validation with the system `xmllint` against `test/schema/musicxml.xsd`, plus end-to-end MCP calls.
