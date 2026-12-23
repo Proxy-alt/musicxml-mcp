@@ -9,6 +9,9 @@ import { xsdErrors } from "./helpers.js";
 const home = mkdtempSync(join(tmpdir(), "mxmcp-"));
 process.env.MUSICXML_MCP_HOME = home;
 
+/** Engraving and rasterizing a preview takes seconds, and longer on a busy machine. */
+const RENDER_TIMEOUT = 30_000;
+
 let client: Client;
 
 async function call(name: string, args: Record<string, unknown>) {
@@ -124,7 +127,7 @@ describe("MCP server", () => {
     const img = r.content.find((c) => c.type === "image");
     expect(img?.data?.length).toBeGreaterThan(1000);
     expect(existsSync(join(home, "cache"))).toBe(true);
-  });
+  }, RENDER_TIMEOUT);
 
   it("edits structure: insert, copy, delete", async () => {
     await call("insert_measures", { scoreId: id, before: 3, count: 2 });
@@ -187,7 +190,7 @@ describe("MCP server", () => {
     const enc = await call("render_preview", { scoreId: sid, breaks: "encoded" });
     expect(enc.isError).toBeFalsy();
     expect(enc.text).not.toContain('breaks:"encoded"');
-  });
+  }, RENDER_TIMEOUT);
 
   it("insert_measures before m.1 moves the opening time/key instead of copying them", async () => {
     const r = await call("create_score", { parts: [{ instrument: "tuba" }], key: "Bb", tempo: 100, measures: 3 });
